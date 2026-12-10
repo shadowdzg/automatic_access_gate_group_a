@@ -1,7 +1,9 @@
 """
 Live execution script for AutomaticAccessGate on Raspberry Pi.
 """
+
 import time
+
 from automatic_access_gate import AutomaticAccessGate
 from automatic_access_gate_error import AutomaticAccessGateError
 
@@ -15,16 +17,19 @@ def main():
     try:
         while True:
             try:
-                #########################################
-                pass # REMOVE THIS LINE
-                ####### IMPLEMENT YOUR CODE HERE ########
+                if gate.is_person_detected():
+                    print("Person detected!")
+                else:
+                    print("No person detected.")
 
-                #########################################
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
+
             time.sleep(0.3)
+
     except KeyboardInterrupt:
         print("\nShutting down AutomaticAccessGate...")
+
     finally:
         gate.cleanup()
 
